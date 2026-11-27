@@ -130,6 +130,18 @@ impl SlotManager {
             SlotLabel::B => self.slot_b.as_ref().ok_or(SlotError::SlotEmpty("B".to_string())),
         }
     }
+
+    /// Verify a slot's recorded SHA-256 hash matches `actual_hash`.
+    pub fn verify_slot_hash(&self, slot: SlotLabel, actual_hash: &str) -> Result<(), SlotError> {
+        let spec = self.spec_for(slot)?;
+        if spec.hash != actual_hash {
+            return Err(SlotError::HashMismatch {
+                expected: spec.hash.clone(),
+                actual: actual_hash.to_string(),
+            });
+        }
+        Ok(())
+    }
 }
 
 impl Default for SlotManager {
@@ -216,5 +228,31 @@ mod tests {
         assert_eq!(SlotLabel::A.other(), SlotLabel::B);
         assert_eq!(SlotLabel::B.other(), SlotLabel::A);
         assert_eq!(SlotLabel::A.other().other(), SlotLabel::A);
+    }
+
+    // Arrange: manager with slot A registered (hash = "deadbeef01")
+    // Act: verify_slot_hash with matching hash
+    // Assert: returns Ok(())
+    #[test]
+    fn test_verify_slot_hash_matching_returns_ok_aaa() {
+        let mut mgr = SlotManager::new();
+        mgr.register_slot(make_spec(SlotLabel::A, "deadbeef01")).unwrap();
+        let result = mgr.verify_slot_hash(SlotLabel::A, "deadbeef01");
+        assert!(result.is_ok());
+    }
+
+    // Arrange: manager with slot A registered (hash = "deadbeef01")
+    // Act: verify_slot_hash with wrong hash "cafebabe99"
+    // Assert: returns Err(HashMismatch { expected: "deadbeef01", actual: "cafebabe99" })
+    #[test]
+    fn test_verify_slot_hash_mismatch_returns_error_aaa() {
+        let mut mgr = SlotManager::new();
+        mgr.register_slot(make_spec(SlotLabel::A, "deadbeef01")).unwrap();
+        let err = mgr.verify_slot_hash(SlotLabel::A, "cafebabe99").unwrap_err();
+        assert!(matches!(
+            err,
+            SlotError::HashMismatch { expected, actual }
+            if expected == "deadbeef01" && actual == "cafebabe99"
+        ));
     }
 }
