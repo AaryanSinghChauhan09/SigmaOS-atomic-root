@@ -1,0 +1,8 @@
+[component]
+name = "atomic-root"
+version = "0.1.0"
+category = "boot"
+description = "Immutable root filesystem with A/B boot slot management"
+maintainer = "AaryanSinghChauhan09"
+license = "GPL-3.0-or-later"
+rolling = true
