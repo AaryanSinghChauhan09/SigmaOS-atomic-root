@@ -126,8 +126,14 @@ impl SlotManager {
     /// Return the spec for a slot, or SlotEmpty if not populated.
     pub fn spec_for(&self, slot: SlotLabel) -> Result<&RootSpec, SlotError> {
         match slot {
-            SlotLabel::A => self.slot_a.as_ref().ok_or(SlotError::SlotEmpty("A".to_string())),
-            SlotLabel::B => self.slot_b.as_ref().ok_or(SlotError::SlotEmpty("B".to_string())),
+            SlotLabel::A => self
+                .slot_a
+                .as_ref()
+                .ok_or(SlotError::SlotEmpty("A".to_string())),
+            SlotLabel::B => self
+                .slot_b
+                .as_ref()
+                .ok_or(SlotError::SlotEmpty("B".to_string())),
         }
     }
 
@@ -178,8 +184,10 @@ mod tests {
     #[test]
     fn test_atomic_switch_root_flips_active_slot_aaa() {
         let mut mgr = SlotManager::new();
-        mgr.register_slot(make_spec(SlotLabel::A, "aaa111")).unwrap();
-        mgr.register_slot(make_spec(SlotLabel::B, "bbb222")).unwrap();
+        mgr.register_slot(make_spec(SlotLabel::A, "aaa111"))
+            .unwrap();
+        mgr.register_slot(make_spec(SlotLabel::B, "bbb222"))
+            .unwrap();
         let new_active = mgr.atomic_switch_root().unwrap();
         assert_eq!(new_active, SlotLabel::B);
         assert_eq!(mgr.active_slot(), SlotLabel::B);
@@ -191,7 +199,8 @@ mod tests {
     #[test]
     fn test_switch_to_empty_slot_returns_error_aaa() {
         let mut mgr = SlotManager::new();
-        mgr.register_slot(make_spec(SlotLabel::A, "aaa111")).unwrap();
+        mgr.register_slot(make_spec(SlotLabel::A, "aaa111"))
+            .unwrap();
         let err = mgr.atomic_switch_root().unwrap_err();
         assert_eq!(err, SlotError::SlotEmpty("B".to_string()));
     }
@@ -203,7 +212,9 @@ mod tests {
     fn test_duplicate_slot_registration_rejected_aaa() {
         let mut mgr = SlotManager::new();
         mgr.register_slot(make_spec(SlotLabel::A, "aaa")).unwrap();
-        let err = mgr.register_slot(make_spec(SlotLabel::A, "bbb")).unwrap_err();
+        let err = mgr
+            .register_slot(make_spec(SlotLabel::A, "bbb"))
+            .unwrap_err();
         assert_eq!(err, SlotError::SlotAlreadyPopulated("A".to_string()));
     }
 
@@ -236,7 +247,8 @@ mod tests {
     #[test]
     fn test_verify_slot_hash_matching_returns_ok_aaa() {
         let mut mgr = SlotManager::new();
-        mgr.register_slot(make_spec(SlotLabel::A, "deadbeef01")).unwrap();
+        mgr.register_slot(make_spec(SlotLabel::A, "deadbeef01"))
+            .unwrap();
         let result = mgr.verify_slot_hash(SlotLabel::A, "deadbeef01");
         assert!(result.is_ok());
     }
@@ -247,8 +259,11 @@ mod tests {
     #[test]
     fn test_verify_slot_hash_mismatch_returns_error_aaa() {
         let mut mgr = SlotManager::new();
-        mgr.register_slot(make_spec(SlotLabel::A, "deadbeef01")).unwrap();
-        let err = mgr.verify_slot_hash(SlotLabel::A, "cafebabe99").unwrap_err();
+        mgr.register_slot(make_spec(SlotLabel::A, "deadbeef01"))
+            .unwrap();
+        let err = mgr
+            .verify_slot_hash(SlotLabel::A, "cafebabe99")
+            .unwrap_err();
         assert!(matches!(
             err,
             SlotError::HashMismatch { expected, actual }

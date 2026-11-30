@@ -13,7 +13,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -116,7 +118,8 @@ fn main() {
                     return Err("usage: sigma-atomic verify <A|B> <actual-hash>".into());
                 }
                 let slot = parse_slot(&args[1])?;
-                mgr.verify_slot_hash(slot, &args[2]).map_err(|e| e.to_string())?;
+                mgr.verify_slot_hash(slot, &args[2])
+                    .map_err(|e| e.to_string())?;
                 println!("slot {} hash OK", args[1].to_uppercase());
             }
             other => return Err(format!("unknown command: {other}")),
