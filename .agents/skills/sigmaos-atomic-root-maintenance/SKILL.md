@@ -1,6 +1,6 @@
 ---
 name: sigmaos-atomic-root-maintenance
-description: Maintain SigmaOS-atomic-root (system): Immutable root filesystem with A/B boot slot management
+description: "Maintain SigmaOS-atomic-root (system): Immutable root filesystem with A/B boot slot management"
 ---
 
 # SigmaOS-atomic-root Maintenance & Parity Skill
