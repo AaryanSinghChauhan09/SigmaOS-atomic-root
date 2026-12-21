@@ -4,7 +4,7 @@ Immutable root filesystem with A/B boot slot management
 
 ## Overview
 
-`SigmaOS-atomic-root` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-atomic-root` — Immutable root filesystem with A/B boot slot management. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
