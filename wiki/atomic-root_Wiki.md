@@ -6,7 +6,7 @@ Immutable root filesystem with A/B boot slot management
 
 SigmaOS-atomic-root is a SigmaOS component. **Category:** boot
 
-**Provides:** (none declared)
+**Provides:** `sigma-atomic`, `sigmaos-atomic-root`
 
 **Depends on:** (none)
 
