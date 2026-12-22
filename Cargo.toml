@@ -3,7 +3,7 @@ name = "sigmaos_atomic_root"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS Atomic Root — immutable root filesystem with A/B boot slot management"
+description = "Immutable root filesystem with A/B boot slot management"
 
 [lib]
 path = "src/lib.rs"
