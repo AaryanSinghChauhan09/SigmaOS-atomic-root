@@ -1,5 +1,5 @@
 [component]
-name = "atomic-root"
+name = "SigmaOS-atomic-root"
 version = "0.1.0"
 category = "boot"
 description = "Immutable root filesystem with A/B boot slot management"
