@@ -12,4 +12,4 @@ provides = ["sigma-atomic", "sigmaos-atomic-root"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
