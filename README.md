@@ -1,9 +1,9 @@
 # SigmaOS-atomic-root
 
 - **Description:** Immutable root filesystem with A/B boot slot management
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~412 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigma-atomic`, `sigmaos-atomic-root`
 
 ## CLI
