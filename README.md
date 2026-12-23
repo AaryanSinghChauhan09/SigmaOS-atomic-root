@@ -4,6 +4,7 @@
 - **Language:** Rust · **Maturity:** implemented
 - **Implementation:** Rust crate — 2 source file(s), ~412 non-empty LOC
 - **Tests:** none detected
+- **Provides:** `sigma-atomic`, `sigmaos-atomic-root`
 
 ## CLI
 
