@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-atomic-root"
 version = "0.1.0"
-category = "boot"
+category = "Text Editors"
 description = "Immutable root filesystem with A/B boot slot management"
 maintainer = "AaryanSinghChauhan09"
 language = "rust"
